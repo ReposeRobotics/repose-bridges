@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- robot-app `cargo run -- --viewer` works on macOS (the runner starts the
+  sidecar under `mjpython`) and keeps the MuJoCo window open after the program
+  finishes until Enter is pressed.
+
 - The robot-app template defaults to the simulated SO-ARM100 (`so_arm`).
   Its `cargo run` now installs MuJoCo into `.venv` on first use, starts the
   sidecar, and stops it on exit through a Cargo runner (`sim/run.py`), so the

@@ -36,10 +36,13 @@ def main():
         os.execv(binary, [binary, *args])
 
     python = ensure_venv()
-    command = [python, 'sim/sidecar.py']
-    if '--viewer' in args:
+    viewer = '--viewer' in args
+    if viewer:
         args.remove('--viewer')
-        command.append('--viewer')
+        # On macOS, MuJoCo's viewer must run under mjpython (shipped with the wheel).
+        if sys.platform == 'darwin':
+            python = python.with_name('mjpython')
+    command = [python, 'sim/sidecar.py'] + (['--viewer'] if viewer else [])
     with subprocess.Popen(command, stdout=subprocess.PIPE, text=True) as sim:
         try:
             line = sim.stdout.readline()
@@ -48,7 +51,14 @@ def main():
             print(line, end='', flush=True)
             # Keep draining sidecar output so it can never block on a full pipe.
             threading.Thread(target=forward, args=(sim.stdout,), daemon=True).start()
-            return subprocess.call([binary, *args])
+            code = subprocess.call([binary, *args])
+            if viewer and sys.stdin.isatty():
+                # Keep the window open so the final pose can be inspected.
+                try:
+                    input('Program finished. Press Enter to close the MuJoCo viewer.')
+                except EOFError:
+                    pass
+            return code
         finally:
             sim.terminate()
 
