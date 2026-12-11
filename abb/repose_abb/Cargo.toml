@@ -20,9 +20,9 @@ control = []
 cu29.workspace = true
 bincode.workspace = true
 serde.workspace = true
-repose-controller = { git = "https://github.com/ReposeRobotics/repose.git", rev = "54e23b9df4e22f65807be765998213a0152c9597" }
-repose-kinematics = { git = "https://github.com/ReposeRobotics/repose.git", rev = "54e23b9df4e22f65807be765998213a0152c9597" }
-repose-robot-interface = { git = "https://github.com/ReposeRobotics/repose.git", rev = "54e23b9df4e22f65807be765998213a0152c9597" }
+repose-controller = { git = "https://github.com/ReposeRobotics/repose.git", rev = "9f5d38335c924e8829df3ea559498ce1df6d8ae8" }
+repose-kinematics = { git = "https://github.com/ReposeRobotics/repose.git", rev = "9f5d38335c924e8829df3ea559498ce1df6d8ae8" }
+repose-robot-interface = { git = "https://github.com/ReposeRobotics/repose.git", rev = "9f5d38335c924e8829df3ea559498ce1df6d8ae8" }
 
 [[example]]
 name = "abb_monitor"

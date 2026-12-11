@@ -1,0 +1,3 @@
+# Only the so_arm profile keeps this file: cargo run starts and stops MuJoCo via sim/run.py.
+[target.'cfg(unix)']
+runner = ["python3", "sim/run.py", "{{project-name}}"]

@@ -5,8 +5,8 @@ ignore = ["sim/__pycache__"]
 [placeholders.robot]
 type = "string"
 prompt = "Which robot?"
-choices = ["igus_rebel", "ur5e", "so_arm"]
-default = "igus_rebel"
+choices = ["so_arm", "ur5e", "igus_rebel"]
+default = "so_arm"
 
 [conditional.'robot == "igus_rebel"'.placeholders.robot_address]
 type = "string"
@@ -25,5 +25,5 @@ default = "127.0.0.1:55091"
 
 [hooks]
 # Moves robots/<robot>.ron to copperconfig.ron, drops the other profiles,
-# and drops the MuJoCo files (sim/, src/sim.rs) unless the robot is so_arm.
+# and drops the MuJoCo files (sim/, src/sim.rs, .cargo/) unless the robot is so_arm.
 post = ["select_robot.rhai"]

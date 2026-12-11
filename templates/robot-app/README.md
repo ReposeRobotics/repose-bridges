@@ -33,17 +33,24 @@ The default program offsets all joints by 5° and back, then waits. Absolute
 targets and tool moves must suit the robot and its starting pose.
 
 `JPlanned` uses `repose::planners::CuAnyPlanner` and `CuPlannerChoice` from Repose
-commit `54e23b9` (pose and Cartesian planning). Set `"planner"` in `copperconfig.ron` to `rrt_connect` (default),
+commit `9f5d383` (pose and Cartesian planning). Set `"planner"` in `copperconfig.ron` to `rrt_connect` (default),
 `rrt_star`, `prm`, `a_star`, `stomp`, `path_optimizer` or `direct`. The same runner
 performs preflight checks and streams timed trajectories for both robots.
 
-The SO-ARM100 profile (`so_arm`) runs a simulated 5-DOF arm, not hardware.
-Start the MuJoCo sidecar first, then the app:
+The SO-ARM100 profile (`so_arm`, the default) runs a simulated 5-DOF arm, not
+hardware. On Linux and macOS, `cargo run` does everything: `.cargo/config.toml`
+makes `sim/run.py` the Cargo runner, which installs MuJoCo and NumPy into
+`.venv` on the first run (needs Python 3 with `venv`), starts
+`sim/sidecar.py` on 127.0.0.1:55091, runs the app, and stops the simulator
+when the app exits:
 
-    python -m pip install mujoco numpy
-    python sim/sidecar.py            # headless, listens on 127.0.0.1:55091
-    python sim/sidecar.py --viewer   # or with a MuJoCo window (needs a display)
-    cargo run
+    cargo run                 # headless
+    cargo run -- --viewer     # with a MuJoCo window (needs a display)
+
+Look for `Release -> Finished`. Then edit `src/program.rs`, for example change
+`Wait(1.0)` to `Wait(2.0)`, and `cargo run` again. To manage the simulator
+yourself (or on Windows), delete `.cargo/config.toml` and start
+`python sim/sidecar.py` in a second terminal before `cargo run`.
 
 `src/sim.rs` (`sim::SimRobot<5>`) gives the runner the standard robot
 channels over `repose_mujoco_sim::CuMujocoSimBridge<5>`: line-delimited JSON
