@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- The robot-app template defaults to the simulated SO-ARM100 (`so_arm`).
+  Its `cargo run` now installs MuJoCo into `.venv` on first use, starts the
+  sidecar, and stops it on exit through a Cargo runner (`sim/run.py`), so the
+  first demo needs one terminal and no hardware.
+
+- Update all bridge, example and robot-app template dependencies to Repose
+  `9f5d383` so generated projects use the same robot contract as their bridge.
+
 - Add a Copper-log-to-Rerun converter to the robot-app template:
   `cargo run --features rrd --bin to_rrd` turns `robot.copper` into
   `robot.rrd` (joint positions and velocities, the arm in 3D from the

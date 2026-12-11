@@ -15,16 +15,16 @@ cu-spatial-payloads = "1.3.0"
 # Robot bridge, chosen at `cargo generate`.
 {% if robot == "igus_rebel" %}repose-igus-cri = { git = "https://github.com/ReposeRobotics/repose-bridges.git", branch = "master", features = ["control"] }
 {% elsif robot == "ur5e" %}repose-ur = { git = "https://github.com/ReposeRobotics/repose-bridges.git", branch = "master", features = ["control"] }
-{% else %}repose-mujoco-sim = { git = "https://github.com/ReposeRobotics/repose.git", rev = "54e23b9df4e22f65807be765998213a0152c9597" }
+{% else %}repose-mujoco-sim = { git = "https://github.com/ReposeRobotics/repose.git", rev = "9f5d38335c924e8829df3ea559498ce1df6d8ae8" }
 {% endif %}
 # Repose: kinematics/IK, collision checking, planning, the robot contract.
-repose-controller = { git = "https://github.com/ReposeRobotics/repose.git", rev = "54e23b9df4e22f65807be765998213a0152c9597" }
-repose-kinematics = { git = "https://github.com/ReposeRobotics/repose.git", rev = "54e23b9df4e22f65807be765998213a0152c9597" }
-repose-robot-interface = { git = "https://github.com/ReposeRobotics/repose.git", rev = "54e23b9df4e22f65807be765998213a0152c9597" }
-repose-collision = { git = "https://github.com/ReposeRobotics/repose.git", rev = "54e23b9df4e22f65807be765998213a0152c9597" }
-repose-motion-planning = { git = "https://github.com/ReposeRobotics/repose.git", rev = "54e23b9df4e22f65807be765998213a0152c9597" }
-repose = { git = "https://github.com/ReposeRobotics/repose.git", rev = "54e23b9df4e22f65807be765998213a0152c9597" }
-repose-trajectory = { git = "https://github.com/ReposeRobotics/repose.git", rev = "54e23b9df4e22f65807be765998213a0152c9597" }
+repose-controller = { git = "https://github.com/ReposeRobotics/repose.git", rev = "9f5d38335c924e8829df3ea559498ce1df6d8ae8" }
+repose-kinematics = { git = "https://github.com/ReposeRobotics/repose.git", rev = "9f5d38335c924e8829df3ea559498ce1df6d8ae8" }
+repose-robot-interface = { git = "https://github.com/ReposeRobotics/repose.git", rev = "9f5d38335c924e8829df3ea559498ce1df6d8ae8" }
+repose-collision = { git = "https://github.com/ReposeRobotics/repose.git", rev = "9f5d38335c924e8829df3ea559498ce1df6d8ae8" }
+repose-motion-planning = { git = "https://github.com/ReposeRobotics/repose.git", rev = "9f5d38335c924e8829df3ea559498ce1df6d8ae8" }
+repose = { git = "https://github.com/ReposeRobotics/repose.git", rev = "9f5d38335c924e8829df3ea559498ce1df6d8ae8" }
+repose-trajectory = { git = "https://github.com/ReposeRobotics/repose.git", rev = "9f5d38335c924e8829df3ea559498ce1df6d8ae8" }
 
 # Only for `cargo run --features rrd --bin to_rrd` (Copper log -> Rerun).
 rerun = { version = "0.43.2", default-features = false, features = ["sdk"], optional = true }
