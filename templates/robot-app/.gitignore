@@ -3,3 +3,5 @@
 /*.copper
 /*.rrd
 /.venv/
+/evidence*/
+/compliance/cra/cargo-audit.json
