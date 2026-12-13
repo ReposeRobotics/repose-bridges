@@ -89,3 +89,18 @@ revision and exclusions before following. These are discrete collision checks,
 not continuous swept-volume certification. Hardware behavior of this new TCP
 execution path has not been verified. Planner scratch requires an 8 MiB thread
 stack (the examples run on the main thread).
+
+## Cyber Resilience Act evidence
+
+`repose new` adds CRA templates to the project: `SECURITY.md`, the documents
+under `compliance/cra/` and the GitHub Actions workflow
+`.github/workflows/repose-ci.yml`. A project generated with `cargo generate`
+directly can add them with `repose audit init`. Existing files are never
+overwritten.
+
+Replace every `TODO(repose-cra)` marker with product facts, then check the
+project with `repose audit`. A document that still contains a marker is
+reported as missing. Set `strict-cra: true` in the workflow once no markers
+remain and `deployment/` holds a signed bundle. The audit collects evidence;
+it does not certify conformity. See the
+[CRA integration guide](https://github.com/ReposeRobotics/repose/blob/v0.11/docs/cra-integration.md).

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The robot-app README explains the CRA templates that `repose new` and
+  `repose audit init` add, and `.gitignore` excludes generated audit output.
+
 - robot-app `cargo run -- --viewer` works on macOS (the runner starts the
   sidecar under `mjpython`) and keeps the MuJoCo window open after the program
   finishes until Enter is pressed.
